@@ -59,3 +59,24 @@
 .deArrowToggleIcon {
   inline-size: 1em;
 }
+
+/* AI Rating Buttons */
+.aiRatingButtons {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  &.alwaysVisible {
+    opacity: 1;
+  }
+}
+
+.ft-list-video:hover .aiRatingButtons:not(.alwaysVisible) {
+  opacity: 1;
+}
+
+/* Mobile: always show AI rating buttons */
+@media only screen and (width <= 680px) {
+  .aiRatingButtons {
+    opacity: 1;
+  }
+}

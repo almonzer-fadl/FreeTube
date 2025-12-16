@@ -201,6 +201,59 @@ class SubscriptionCache {
   }
 }
 
+class AITraining {
+  static saveRating(videoId, liked, confidence, reasons) {
+    return window.ftElectron.dbAITraining(
+      DBActions.AI_TRAINING.SAVE_RATING,
+      { videoId, liked, confidence, reasons }
+    )
+  }
+
+  static findAllRatings() {
+    return window.ftElectron.dbAITraining(DBActions.AI_TRAINING.FIND_ALL_RATINGS)
+  }
+
+  static countRatings() {
+    return window.ftElectron.dbAITraining(DBActions.AI_TRAINING.COUNT_RATINGS)
+  }
+
+  static saveModelMetadata(metadata) {
+    return window.ftElectron.dbAITraining(
+      DBActions.AI_TRAINING.SAVE_MODEL_METADATA,
+      metadata
+    )
+  }
+
+  static findModelMetadata() {
+    return window.ftElectron.dbAITraining(DBActions.AI_TRAINING.FIND_MODEL_METADATA)
+  }
+
+  static saveVideoFeatures(videoId, features) {
+    return window.ftElectron.dbAITraining(
+      DBActions.AI_TRAINING.SAVE_VIDEO_FEATURES,
+      { videoId, features }
+    )
+  }
+
+  static findVideoFeatures(videoId) {
+    return window.ftElectron.dbAITraining(
+      DBActions.AI_TRAINING.FIND_VIDEO_FEATURES,
+      videoId
+    )
+  }
+
+  static deleteOldRatings(daysOld) {
+    return window.ftElectron.dbAITraining(
+      DBActions.AI_TRAINING.DELETE_OLD_RATINGS,
+      daysOld
+    )
+  }
+
+  static deleteAll() {
+    return window.ftElectron.dbAITraining(DBActions.GENERAL.DELETE_ALL)
+  }
+}
+
 export {
   Settings as settings,
   History as history,
@@ -208,4 +261,5 @@ export {
   Playlists as playlists,
   SearchHistory as searchHistory,
   SubscriptionCache as subscriptionCache,
+  AITraining as aiTraining,
 }

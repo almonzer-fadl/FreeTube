@@ -37,6 +37,45 @@
   --blur-xl: 40px;
 }
 
+/* ========================================
+   THEME-SPECIFIC GLASSMORPHISM VARIANTS
+   ======================================== */
+
+/* Light Theme - More transparent, darker text */
+.system[data-system-theme*='light'],
+.light {
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-bg-hover: rgba(255, 255, 255, 0.25);
+  --glass-bg-active: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.08);
+  --glass-shadow-lg: rgba(0, 0, 0, 0.12);
+  --glass-text-primary: #212121;
+  --glass-text-secondary: #424242;
+  --glass-text-tertiary: #757575;
+  --blur-sm: 12px;
+  --blur-md: 24px;
+  --blur-lg: 36px;
+}
+
+/* Dark Theme - More opaque, lighter text */
+.system[data-system-theme*='dark'],
+.dark,
+.black {
+  --glass-bg: rgba(48, 48, 48, 0.3);
+  --glass-bg-hover: rgba(48, 48, 48, 0.4);
+  --glass-bg-active: rgba(48, 48, 48, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+  --glass-shadow-lg: rgba(0, 0, 0, 0.4);
+  --glass-text-primary: #eee;
+  --glass-text-secondary: #ddd;
+  --glass-text-tertiary: #999;
+  --blur-sm: 15px;
+  --blur-md: 25px;
+  --blur-lg: 35px;
+}
+
 /* Glass Card Base */
 .glass-card {
   background: var(--glass-bg);

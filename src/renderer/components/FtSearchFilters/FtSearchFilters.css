@@ -2,10 +2,25 @@
   margin-block-start: 10px;
   text-align: center;
   user-select: none;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  padding: 16px;
 }
 
 .searchRadio {
-  padding: 5px;
+  padding: 8px 16px;
+  background: var(--glass-bg-hover);
+  border-radius: 8px;
+  margin: 4px;
+  transition: all 0.2s ease;
+}
+
+.searchRadio:hover {
+  background: var(--glass-bg-active);
 }
 
 .radioFlexBox {
@@ -29,24 +44,22 @@
 .clearFilterButton {
   border-radius: 50%;
   border-style: none;
-  background-color: transparent;
-  color: var(--primary-text-color);
+  background: var(--glass-bg-hover);
+  color: var(--glass-text-primary);
   cursor: pointer;
   font-size: 20px;
   line-height: 1em;
   padding: 10px;
-  transition: background 0.2s ease-out;
+  transition: all 0.2s ease;
 
   &:hover {
-    background-color: var(--side-nav-hover-color);
-    color: var(--side-nav-hover-text-color);
-    transition: background 0.2s ease-in;
+    background: var(--glass-bg-active);
+    transform: scale(1.1);
   }
 
   &:active {
-    background-color: var(--tertiary-text-color);
-    color: var(--side-nav-active-text-color);
-    transition: background 0.2s ease-in;
+    background: var(--glass-bg-active);
+    transform: scale(0.95);
   }
 }
 

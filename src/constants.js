@@ -24,6 +24,7 @@ const IpcChannels = {
   DB_PLAYLISTS: 'db-playlists',
   DB_SEARCH_HISTORY: 'db-search-history',
   DB_SUBSCRIPTION_CACHE: 'db-subscription-cache',
+  DB_AI_TRAINING: 'db-ai-training',
 
   SYNC_SETTINGS: 'sync-settings',
   SYNC_HISTORY: 'sync-history',
@@ -31,6 +32,7 @@ const IpcChannels = {
   SYNC_PROFILES: 'sync-profiles',
   SYNC_PLAYLISTS: 'sync-playlists',
   SYNC_SUBSCRIPTION_CACHE: 'sync-subscription-cache',
+  SYNC_AI_TRAINING: 'sync-ai-training',
 
   GET_REPLACE_HTTP_CACHE: 'get-replace-http-cache',
   TOGGLE_REPLACE_HTTP_CACHE: 'toggle-replace-http-cache',
@@ -89,6 +91,17 @@ const DBActions = {
     UPDATE_SHORTS_WITH_CHANNEL_PAGE_SHORTS_BY_CHANNEL: 23,
     UPDATE_COMMUNITY_POSTS_BY_CHANNEL: 24,
   },
+
+  AI_TRAINING: {
+    SAVE_RATING: 20,
+    FIND_ALL_RATINGS: 21,
+    COUNT_RATINGS: 22,
+    SAVE_MODEL_METADATA: 23,
+    FIND_MODEL_METADATA: 24,
+    SAVE_VIDEO_FEATURES: 25,
+    FIND_VIDEO_FEATURES: 26,
+    DELETE_OLD_RATINGS: 27,
+  },
 }
 
 const SyncEvents = {
@@ -127,6 +140,13 @@ const SyncEvents = {
     UPDATE_SHORTS_BY_CHANNEL: 22,
     UPDATE_SHORTS_WITH_CHANNEL_PAGE_SHORTS_BY_CHANNEL: 23,
     UPDATE_COMMUNITY_POSTS_BY_CHANNEL: 24,
+  },
+
+  AI_TRAINING: {
+    SAVE_RATING: 20,
+    SAVE_MODEL_METADATA: 21,
+    SAVE_VIDEO_FEATURES: 22,
+    DELETE_OLD_RATINGS: 23,
   },
 }
 

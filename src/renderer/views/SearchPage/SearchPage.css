@@ -1,17 +1,25 @@
 .getNextPage {
-  background-color: var(--search-bar-color);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
   inline-size: 100%;
   block-size: 45px;
   line-height: 45px;
   text-align: center;
   cursor: pointer;
   margin-block-start: 16px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .getNextPage:hover,
 .getNextPage:focus {
-  background-color: var(--side-nav-hover-color);
-  color: var(--side-nav-hover-text-color);
+  background: var(--glass-bg-hover);
+  box-shadow: 0 12px 48px var(--glass-shadow-lg);
+  transform: translateY(-2px);
 }
 
 .card {

@@ -1,0 +1,168 @@
+.aiRatingButtons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ratingButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  border-radius: 50%;
+  padding: 8px;
+}
+
+.ratingButton:hover {
+  background: rgba(0, 0, 0, 0.5);
+  transform: scale(1.1);
+}
+
+.ratingButton:active {
+  transform: scale(0.95);
+}
+
+.ratingButton.active {
+  background: var(--accent-color);
+  box-shadow: 0 4px 12px rgba(var(--accent-color-rgb), 0.4);
+}
+
+.ratingButton.thumbsUp.active {
+  color: white;
+}
+
+.ratingButton.thumbsDown.active {
+  color: white;
+}
+
+.buttonLabel {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Size Variants */
+.aiRatingButtons.size-small .ratingButton {
+  padding: 6px;
+  font-size: 12px;
+}
+
+.aiRatingButtons.size-small .buttonLabel {
+  font-size: 11px;
+}
+
+.aiRatingButtons.size-medium .ratingButton {
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.aiRatingButtons.size-medium .buttonLabel {
+  font-size: 13px;
+}
+
+.aiRatingButtons.size-large .ratingButton {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+.aiRatingButtons.size-large .buttonLabel {
+  font-size: 14px;
+}
+
+/* Variant Styles */
+
+/* Inline: appears inline with other buttons */
+.aiRatingButtons.variant-inline .ratingButton {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Overlay: semi-transparent for video player */
+.aiRatingButtons.variant-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 100;
+}
+
+.aiRatingButtons.variant-overlay .ratingButton {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+/* Floating: prominent floating action button style */
+.aiRatingButtons.variant-floating {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.aiRatingButtons.variant-floating .ratingButton {
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+}
+
+/* Accessibility: Focus states */
+.ratingButton:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.ratingButton:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .ratingButton {
+    transition: none;
+  }
+
+  .ratingButton:hover {
+    transform: none;
+  }
+
+  .ratingButton:active {
+    transform: none;
+  }
+}
+
+/* Mobile: always show, larger touch targets */
+@media only screen and (width <= 680px) {
+  .aiRatingButtons.variant-inline .ratingButton {
+    padding: 10px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .aiRatingButtons.variant-overlay {
+    top: 8px;
+    right: 8px;
+  }
+
+  .aiRatingButtons.variant-floating {
+    bottom: 80px; /* Above mobile nav if present */
+    right: 16px;
+  }
+}

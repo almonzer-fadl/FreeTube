@@ -98,6 +98,15 @@
             :icon="['fas', 'bars-progress']"
             @click="saveWatchedProgressManually"
           />
+          <div class="aiRatingSection">
+            <span class="aiRatingLabel">{{ t('AI.Train Recommendations') }}</span>
+            <AIRatingButtons
+              :video-id="id"
+              size="medium"
+              variant="inline"
+              :show-labels="false"
+            />
+          </div>
         </span>
         <span class="videoOptionsMobileRow">
           <FtIconButton
@@ -146,6 +155,7 @@ import FtCard from '../ft-card/ft-card.vue'
 import FtIconButton from '../FtIconButton/FtIconButton.vue'
 import FtShareButton from '../FtShareButton/FtShareButton.vue'
 import FtSubscribeButton from '../FtSubscribeButton/FtSubscribeButton.vue'
+import AIRatingButtons from '../AIRatingButtons/AIRatingButtons.vue'
 
 import store from '../../store'
 

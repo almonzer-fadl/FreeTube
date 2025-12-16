@@ -88,6 +88,14 @@
         <span>{{ valueChangeMessage }}</span>
       </div>
     </Transition>
+    <!-- AI Rating Overlay -->
+    <div class="aiRatingOverlay">
+      <AIRatingButtons
+        :video-id="videoId"
+        size="small"
+        variant="overlay"
+      />
+    </div>
     <div
       v-if="showOfflineMessage"
       class="offlineWrapper"

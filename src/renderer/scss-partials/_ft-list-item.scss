@@ -54,9 +54,23 @@ $watched-transition-duration: 0.5s;
 
 .ft-list-item {
   padding: 6px;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+
+  &:hover {
+    background: var(--glass-bg-hover);
+    box-shadow: 0 12px 48px var(--glass-shadow-lg);
+    transform: translateY(-2px);
+  }
 
   &.watched {
-    background-color: var(--bg-color);
+    background-color: var(--glass-bg);
 
     @include low-contrast-when-watched(var(--primary-text-color));
 
@@ -93,9 +107,12 @@ $watched-transition-duration: 0.5s;
     .thumbnailLink {
       display: flex;
       overflow: hidden;
+      border-radius: 8px;
     }
 
     .thumbnailImage {
+      transition: transform 0.3s ease;
+
       @include is-sidebar-item {
         block-size: 75px;
       }
@@ -104,6 +121,10 @@ $watched-transition-duration: 0.5s;
         block-size: auto;
         inline-size: 163px;
       }
+    }
+
+    .thumbnailLink:hover .thumbnailImage {
+      transform: scale(1.05);
     }
 
     .videoWatched {
@@ -236,44 +257,57 @@ $watched-transition-duration: 0.5s;
     }
 
     .title {
-      font-size: 20px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
       grid-area: title;
       text-decoration: none;
       overflow-wrap: break-word;
       overflow-wrap: anywhere;
+      color: var(--glass-text-primary);
 
-      @include low-contrast-when-watched(var(--primary-text-color));
+      @include low-contrast-when-watched(var(--glass-text-primary));
 
       @include is-sidebar-item {
-        font-size: 15px;
+        font-size: 14px;
       }
     }
 
     .infoLine {
-      font-size: 14px;
+      font-size: 13px;
+      line-height: 1.5;
       grid-area: infoLine;
-      margin-block-start: 5px;
+      margin-block-start: 8px;
       overflow-wrap: anywhere;
       text-align: start;
+      color: var(--glass-text-secondary);
 
-      @include low-contrast-when-watched(var(--secondary-text-color));
+      @include low-contrast-when-watched(var(--glass-text-secondary));
 
       @include is-sidebar-item {
         font-size: 12px;
       }
 
       .channelName {
-        @include low-contrast-when-watched(var(--secondary-text-color));
+        @include low-contrast-when-watched(var(--glass-text-secondary));
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: var(--accent-primary);
+        }
       }
     }
 
     .description {
-      font-size: 14px;
+      font-size: 13px;
+      line-height: 1.5;
       grid-area: description;
       max-block-size: 50px;
       overflow-y: hidden;
+      color: var(--glass-text-secondary);
+      margin-block-start: 8px;
 
-      @include low-contrast-when-watched(var(--secondary-text-color));
+      @include low-contrast-when-watched(var(--glass-text-secondary));
     }
   }
 
@@ -326,7 +360,7 @@ $watched-transition-duration: 0.5s;
     display: flex;
     flex-direction: column;
     min-block-size: 230px;
-    padding-block-end: 20px;
+    padding: 12px;
     box-sizing: border-box;
     block-size: 100%;
 
@@ -345,13 +379,24 @@ $watched-transition-duration: 0.5s;
       inline-size: 100%;
     }
 
+    .info {
+      padding: 0 4px;
+    }
+
     .title {
-      font-size: 18px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      // Clamp to 2 lines
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .infoLine {
-      font-size: 13px;
-      margin-block-start: 8px;
+      font-size: 12px;
+      margin-block-start: 6px;
     }
   }
 

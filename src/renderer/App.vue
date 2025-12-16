@@ -176,6 +176,7 @@ onMounted(async () => {
   await store.dispatch('grabUserSettings')
 
   updateTheme()
+  applyGradient()
 
   await store.dispatch('fetchInvidiousInstancesFromFile')
   if (defaultInvidiousInstance.value === '') {
@@ -250,6 +251,46 @@ function updateTheme() {
 }
 
 updateTheme()
+
+// Gradient Settings
+/** @type {import('vue').ComputedRef<string>} */
+const backgroundGradient = computed(() => store.getters.getBackgroundGradient)
+
+/** @type {import('vue').ComputedRef<string>} */
+const customGradientColor1 = computed(() => store.getters.getCustomGradientColor1)
+
+/** @type {import('vue').ComputedRef<string>} */
+const customGradientColor2 = computed(() => store.getters.getCustomGradientColor2)
+
+/** @type {import('vue').ComputedRef<string>} */
+const customGradientColor3 = computed(() => store.getters.getCustomGradientColor3)
+
+/** @type {import('vue').ComputedRef<boolean>} */
+const gradientAnimationEnabled = computed(() => store.getters.getGradientAnimationEnabled)
+
+/** @type {import('vue').ComputedRef<number>} */
+const gradientAnimationSpeed = computed(() => store.getters.getGradientAnimationSpeed)
+
+function applyGradient() {
+  const gradient = backgroundGradient.value
+  document.documentElement.style.setProperty('--active-gradient', `var(--${gradient})`)
+
+  if (gradient === 'gradient-custom') {
+    const colors = [customGradientColor1.value, customGradientColor2.value, customGradientColor3.value]
+    const customGradient = `linear-gradient(135deg, ${colors[0]} 0%, ${colors[1]} 50%, ${colors[2]} 100%)`
+    document.documentElement.style.setProperty('--gradient-custom', customGradient)
+  }
+
+  document.body.dataset.gradientAnimation = String(gradientAnimationEnabled.value)
+  document.documentElement.style.setProperty('--gradient-animation-speed', `${gradientAnimationSpeed.value}s`)
+}
+
+watch(backgroundGradient, applyGradient)
+watch([customGradientColor1, customGradientColor2, customGradientColor3], applyGradient)
+watch(gradientAnimationEnabled, applyGradient)
+watch(gradientAnimationSpeed, applyGradient)
+
+applyGradient()
 
 const showUpdatesBanner = ref(false)
 const latestVersionNumber = ref('')

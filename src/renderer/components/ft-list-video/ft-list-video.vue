@@ -96,6 +96,13 @@
           :size="appearance === `watchPlaylistItem` ? 14 : 18"
           @click="removeFromPlaylist"
         />
+        <ai-rating-buttons
+          :video-id="id"
+          size="small"
+          variant="inline"
+          class="aiRatingButtons"
+          :class="alwaysShowAddToPlaylistButton ? 'alwaysVisible' : ''"
+        />
       </span>
       <div
         v-if="addWatchedStyle"

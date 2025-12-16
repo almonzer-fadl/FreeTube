@@ -17,10 +17,17 @@
 
 .searchInputsRow {
   display: grid;
-
   /* 2 columns */
   grid-template-columns: 1fr auto;
   column-gap: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  padding: 16px;
+  margin-bottom: 16px;
 }
 
 @media only screen and (width <= 800px) {
@@ -36,6 +43,15 @@
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: 1fr;
   align-items: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  padding: 16px;
+  margin-bottom: 16px;
+  gap: 12px;
 }
 
 @media only screen and (width <= 800px) {

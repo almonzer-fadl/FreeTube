@@ -2013,6 +2013,82 @@ function runApp() {
   })
 
   // *********** //
+  // AI Training
+  ipcMain.handle(IpcChannels.DB_AI_TRAINING, async (event, { action, data }) => {
+    if (!isFreeTubeUrl(event.senderFrame.url)) {
+      return
+    }
+
+    try {
+      switch (action) {
+        case DBActions.AI_TRAINING.SAVE_RATING:
+          await baseHandlers.aiTraining.saveRating(data.videoId, data.liked, data.confidence, data.reasons)
+          syncOtherWindows(
+            IpcChannels.SYNC_AI_TRAINING,
+            event,
+            { event: SyncEvents.AI_TRAINING.SAVE_RATING, data }
+          )
+          return null
+
+        case DBActions.AI_TRAINING.FIND_ALL_RATINGS:
+          return await baseHandlers.aiTraining.findAllRatings()
+
+        case DBActions.AI_TRAINING.COUNT_RATINGS:
+          return await baseHandlers.aiTraining.countRatings()
+
+        case DBActions.AI_TRAINING.SAVE_MODEL_METADATA:
+          await baseHandlers.aiTraining.saveModelMetadata(data)
+          syncOtherWindows(
+            IpcChannels.SYNC_AI_TRAINING,
+            event,
+            { event: SyncEvents.AI_TRAINING.SAVE_MODEL_METADATA, data }
+          )
+          return null
+
+        case DBActions.AI_TRAINING.FIND_MODEL_METADATA:
+          return await baseHandlers.aiTraining.findModelMetadata()
+
+        case DBActions.AI_TRAINING.SAVE_VIDEO_FEATURES:
+          await baseHandlers.aiTraining.saveVideoFeatures(data.videoId, data.features)
+          syncOtherWindows(
+            IpcChannels.SYNC_AI_TRAINING,
+            event,
+            { event: SyncEvents.AI_TRAINING.SAVE_VIDEO_FEATURES, data }
+          )
+          return null
+
+        case DBActions.AI_TRAINING.FIND_VIDEO_FEATURES:
+          return await baseHandlers.aiTraining.findVideoFeatures(data)
+
+        case DBActions.AI_TRAINING.DELETE_OLD_RATINGS:
+          await baseHandlers.aiTraining.deleteOldRatings(data)
+          syncOtherWindows(
+            IpcChannels.SYNC_AI_TRAINING,
+            event,
+            { event: SyncEvents.AI_TRAINING.DELETE_OLD_RATINGS, data }
+          )
+          return null
+
+        case DBActions.GENERAL.DELETE_ALL:
+          await baseHandlers.aiTraining.deleteAll()
+          syncOtherWindows(
+            IpcChannels.SYNC_AI_TRAINING,
+            event,
+            { event: SyncEvents.GENERAL.DELETE_ALL }
+          )
+          return null
+
+        default:
+          // eslint-disable-next-line no-throw-literal
+          throw 'invalid ai training db action'
+      }
+    } catch (err) {
+      if (typeof err === 'string') throw err
+      else throw err.toString()
+    }
+  })
+
+  // *********** //
 
   function syncOtherWindows(channel, event, payload) {
     const otherWindows = BrowserWindow.getAllWindows().filter((window) => {

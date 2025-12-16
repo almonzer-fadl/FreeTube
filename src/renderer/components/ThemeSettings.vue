@@ -83,6 +83,75 @@
         @change="updateSecColor"
       />
     </FtFlexBox>
+    <br>
+    <h3>{{ $t('Settings.Theme Settings.Background Gradient') }}</h3>
+    <FtFlexBox>
+      <FtSelect
+        :placeholder="$t('Settings.Theme Settings.Background Gradient')"
+        :value="backgroundGradient"
+        :select-names="gradientNames"
+        :select-values="GRADIENT_VALUES"
+        :icon="['fas', 'fill-drip']"
+        @change="updateBackgroundGradient"
+      />
+    </FtFlexBox>
+    <template v-if="backgroundGradient === 'gradient-custom'">
+      <br>
+      <FtFlexBox>
+        <div class="colorPickerContainer">
+          <label for="customGradientColor1">{{ $t('Settings.Theme Settings.Custom Gradient Color 1') }}</label>
+          <input
+            id="customGradientColor1"
+            type="color"
+            :value="customGradientColor1"
+            class="colorPicker"
+            @input="updateCustomGradientColor1($event.target.value)"
+          >
+        </div>
+        <div class="colorPickerContainer">
+          <label for="customGradientColor2">{{ $t('Settings.Theme Settings.Custom Gradient Color 2') }}</label>
+          <input
+            id="customGradientColor2"
+            type="color"
+            :value="customGradientColor2"
+            class="colorPicker"
+            @input="updateCustomGradientColor2($event.target.value)"
+          >
+        </div>
+        <div class="colorPickerContainer">
+          <label for="customGradientColor3">{{ $t('Settings.Theme Settings.Custom Gradient Color 3') }}</label>
+          <input
+            id="customGradientColor3"
+            type="color"
+            :value="customGradientColor3"
+            class="colorPicker"
+            @input="updateCustomGradientColor3($event.target.value)"
+          >
+        </div>
+      </FtFlexBox>
+    </template>
+    <br>
+    <FtFlexBox>
+      <FtToggleSwitch
+        :label="$t('Settings.Theme Settings.Enable Gradient Animation')"
+        :default-value="gradientAnimationEnabled"
+        @change="updateGradientAnimationEnabled"
+      />
+    </FtFlexBox>
+    <template v-if="gradientAnimationEnabled">
+      <br>
+      <FtFlexBox>
+        <FtSlider
+          :label="$t('Settings.Theme Settings.Gradient Animation Speed')"
+          :default-value="gradientAnimationSpeed"
+          :min-value="5"
+          :max-value="30"
+          :step="1"
+          value-extension="s"
+          @change="updateGradientAnimationSpeed"
+        />
+      </FtFlexBox>
+    </template>
     <FtPrompt
       v-if="showRestartPrompt"
       :label="$t('Settings[\'The app needs to restart for changes to take effect. Restart and apply change?\']')"
@@ -173,6 +242,28 @@ const baseThemeNames = computed(() => [
 const COLOR_VALUES = colors.map(color => color.name)
 const colorNames = useColorTranslations()
 
+const GRADIENT_VALUES = [
+  'gradient-1',
+  'gradient-2',
+  'gradient-3',
+  'gradient-4',
+  'gradient-5',
+  'gradient-6',
+  'gradient-7',
+  'gradient-custom'
+]
+
+const gradientNames = computed(() => [
+  t('Settings.Theme Settings.Gradient.Purple Dream'),
+  t('Settings.Theme Settings.Gradient.Sunset Glow'),
+  t('Settings.Theme Settings.Gradient.Ocean Breeze'),
+  t('Settings.Theme Settings.Gradient.Tropical Paradise'),
+  t('Settings.Theme Settings.Gradient.Pastel Sky'),
+  t('Settings.Theme Settings.Gradient.Midnight Blue'),
+  t('Settings.Theme Settings.Gradient.Dark Matter'),
+  t('Settings.Theme Settings.Gradient.Custom')
+])
+
 /** @type {import('vue').ComputedRef<boolean>} */
 const barColor = computed(() => {
   return store.getters.getBarColor
@@ -221,6 +312,78 @@ const secColor = computed(() => {
  */
 function updateSecColor(value) {
   store.dispatch('updateSecColor', value)
+}
+
+/** @type {import('vue').ComputedRef<string>} */
+const backgroundGradient = computed(() => {
+  return store.getters.getBackgroundGradient
+})
+
+/**
+ * @param {string} value
+ */
+function updateBackgroundGradient(value) {
+  store.dispatch('updateBackgroundGradient', value)
+}
+
+/** @type {import('vue').ComputedRef<string>} */
+const customGradientColor1 = computed(() => {
+  return store.getters.getCustomGradientColor1
+})
+
+/**
+ * @param {string} value
+ */
+function updateCustomGradientColor1(value) {
+  store.dispatch('updateCustomGradientColor1', value)
+}
+
+/** @type {import('vue').ComputedRef<string>} */
+const customGradientColor2 = computed(() => {
+  return store.getters.getCustomGradientColor2
+})
+
+/**
+ * @param {string} value
+ */
+function updateCustomGradientColor2(value) {
+  store.dispatch('updateCustomGradientColor2', value)
+}
+
+/** @type {import('vue').ComputedRef<string>} */
+const customGradientColor3 = computed(() => {
+  return store.getters.getCustomGradientColor3
+})
+
+/**
+ * @param {string} value
+ */
+function updateCustomGradientColor3(value) {
+  store.dispatch('updateCustomGradientColor3', value)
+}
+
+/** @type {import('vue').ComputedRef<boolean>} */
+const gradientAnimationEnabled = computed(() => {
+  return store.getters.getGradientAnimationEnabled
+})
+
+/**
+ * @param {boolean} value
+ */
+function updateGradientAnimationEnabled(value) {
+  store.dispatch('updateGradientAnimationEnabled', value)
+}
+
+/** @type {import('vue').ComputedRef<number>} */
+const gradientAnimationSpeed = computed(() => {
+  return store.getters.getGradientAnimationSpeed
+})
+
+/**
+ * @param {number} value
+ */
+function updateGradientAnimationSpeed(value) {
+  store.dispatch('updateGradientAnimationSpeed', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
@@ -323,3 +486,37 @@ function handleSmoothScrolling(value) {
   }
 }
 </script>
+
+<style scoped>
+.colorPickerContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.colorPickerContainer label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary-text-color);
+}
+
+.colorPicker {
+  width: 100%;
+  height: 50px;
+  border: 2px solid var(--side-nav-hover-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.colorPicker:hover {
+  border-color: var(--primary-color);
+}
+
+.colorPicker:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb, 255, 0, 0), 0.1);
+}
+</style>

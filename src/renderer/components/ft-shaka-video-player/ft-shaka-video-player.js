@@ -2,6 +2,7 @@ import { computed, defineComponent, nextTick, onBeforeUnmount, onMounted, reacti
 import shaka from 'shaka-player'
 import { useI18n } from '../../composables/use-i18n-polyfill'
 
+import AIRatingButtons from '../AIRatingButtons/AIRatingButtons.vue'
 import store from '../../store/index'
 import { DefaultFolderKind, KeyboardShortcuts } from '../../../constants'
 import { AudioTrackSelection } from './player-components/AudioTrackSelection'
@@ -62,6 +63,9 @@ const LOCALE_MAPPINGS = new Map(process.env.SHAKA_LOCALE_MAPPINGS)
 
 export default defineComponent({
   name: 'FtShakaVideoPlayer',
+  components: {
+    AIRatingButtons
+  },
   props: {
     format: {
       type: String,

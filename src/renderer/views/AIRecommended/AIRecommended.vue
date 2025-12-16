@@ -129,131 +129,25 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useStore } from 'vuex'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import AiVideoCard from '../../components/ai-video-card/ai-video-card.vue'
 
 const router = useRouter()
+const store = useStore()
 
 // State
-const isLoading = ref(true)
 const activeFilter = ref('all')
 const showTrainingBanner = ref(true)
-const totalVideos = ref(24)
-const modelAccuracy = ref(87)
-const ratingsCount = ref(5)
 
-// Mock data - will be replaced with real data from AI engine
-const videos = ref([
-  {
-    id: 'dQw4w9WgXcQ',
-    title: 'Building a Full Stack App with React, Node.js, and MongoDB - Complete Tutorial',
-    channelName: 'Tech with Tim',
-    channelId: 'UCxxxxx',
-    thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
-    duration: '45:23',
-    viewCount: 1250000,
-    publishedAt: '2024-12-10',
-    confidence: 92,
-    reasons: [
-      '95% similar to videos you watched',
-      'From channel you\'re subscribed to',
-      'Trending in "Programming" category',
-      'Published 6 days ago',
-      'High engagement rate (9.2%)',
-      'You watched 5 similar tutorials'
-    ]
-  },
-  {
-    id: 'abc123def45',
-    title: 'Machine Learning Explained in 15 Minutes - Beginner Friendly',
-    channelName: 'Code Academy',
-    channelId: 'UCyyyyyy',
-    thumbnail: 'https://img.youtube.com/vi/abc123def45/maxresdefault.jpg',
-    duration: '15:42',
-    viewCount: 890000,
-    publishedAt: '2024-12-14',
-    confidence: 88,
-    reasons: [
-      '88% match with your interests',
-      'Popular in AI/ML category',
-      'Beginner-friendly content',
-      'Recently published (2 days ago)',
-      'Similar to 8 videos you liked'
-    ]
-  },
-  {
-    id: 'xyz789ghi01',
-    title: 'CSS Glassmorphism Effect Tutorial - Modern Web Design',
-    channelName: 'Web Dev Simplified',
-    channelId: 'UCzzzzz',
-    thumbnail: 'https://img.youtube.com/vi/xyz789ghi01/maxresdefault.jpg',
-    duration: '12:18',
-    viewCount: 567000,
-    publishedAt: '2024-12-13',
-    confidence: 85,
-    reasons: [
-      'Matches your CSS learning pattern',
-      'Trending in Web Design',
-      'Short format (12 minutes)',
-      'High like ratio (95%)',
-      'Related to UI/UX topics you follow'
-    ]
-  },
-  {
-    id: 'qwe456rty78',
-    title: 'Python Data Science Project - Analyze Real World Data',
-    channelName: 'Data Science Dojo',
-    channelId: 'UCaaaaaa',
-    thumbnail: 'https://img.youtube.com/vi/qwe456rty78/maxresdefault.jpg',
-    duration: '32:55',
-    viewCount: 423000,
-    publishedAt: '2024-12-11',
-    confidence: 82,
-    reasons: [
-      'Python projects interest you',
-      'Data analysis content match',
-      'Medium length video',
-      'From verified channel',
-      '3 similar videos in history'
-    ]
-  },
-  {
-    id: 'uio890pas12',
-    title: 'Docker Crash Course - Containerization Made Easy',
-    channelName: 'TechWorld with Nana',
-    channelId: 'UCbbbbb',
-    thumbnail: 'https://img.youtube.com/vi/uio890pas12/maxresdefault.jpg',
-    duration: '28:45',
-    viewCount: 1100000,
-    publishedAt: '2024-12-09',
-    confidence: 79,
-    reasons: [
-      'DevOps topic you explore',
-      'Crash course format you like',
-      'Popular tutorial (1.1M views)',
-      'Published last week',
-      'Matches your tech stack'
-    ]
-  },
-  {
-    id: 'jkl345mno67',
-    title: 'JavaScript Tips and Tricks - Pro Developer Secrets',
-    channelName: 'Fireship',
-    channelId: 'UCccccc',
-    thumbnail: 'https://img.youtube.com/vi/jkl345mno67/maxresdefault.jpg',
-    duration: '8:23',
-    viewCount: 2100000,
-    publishedAt: '2024-12-15',
-    confidence: 94,
-    reasons: [
-      'JavaScript is your top interest',
-      'Quick tips format (8 min)',
-      'From highly-rated channel',
-      'Just published today!',
-      'Very high engagement'
-    ]
-  }
-])
+// Computed properties from Vuex store
+const isLoading = computed(() => store.state.aiRecommendations.isLoading)
+const videos = computed(() => store.state.aiRecommendations.recommendations)
+const modelStats = computed(() => store.state.aiRecommendations.modelStats)
+
+const totalVideos = computed(() => videos.value.length)
+const modelAccuracy = computed(() => modelStats.value.engagementScore || 0)
+const ratingsCount = computed(() => modelStats.value.totalRatings || 0)
 
 const filters = [
   { id: 'all', label: 'All', icon: ['fas', 'th'] },
@@ -282,34 +176,99 @@ const filteredVideos = computed(() => {
   return filtered
 })
 
+// Helper function to get candidate videos from subscription cache
+function getCandidateVideos() {
+  const videoCache = store.getters.getVideoCache || {}
+  const candidates = []
+
+  // Flatten all videos from all subscribed channels
+  Object.values(videoCache).forEach(channelData => {
+    if (Array.isArray(channelData.videos)) {
+      candidates.push(...channelData.videos)
+    }
+  })
+
+  return candidates
+}
+
+// Helper function to get subscriptions map
+function getSubscriptions() {
+  const allProfiles = store.state.profiles.profileList || []
+  const activeProfile = store.state.profiles.activeProfile
+  const currentProfile = allProfiles.find(p => p._id === activeProfile)
+
+  if (!currentProfile || !currentProfile.subscriptions) {
+    return {}
+  }
+
+  // Create a map of channelId -> channel info
+  const subscriptionsMap = {}
+  currentProfile.subscriptions.forEach(channel => {
+    subscriptionsMap[channel.id] = channel
+  })
+
+  return subscriptionsMap
+}
+
 // Methods
-function handleVideoRating({ videoId, liked }) {
-  // console.log(`Video ${videoId} rated:`, liked ? 'liked' : 'disliked')
-  // TODO: Send to AI training system
-  ratingsCount.value++
+async function handleVideoRating({ videoId, liked }) {
+  const video = videos.value.find(v => v.id === videoId)
+  if (!video) return
+
+  await store.dispatch('aiRecommendations/saveRating', {
+    videoId,
+    liked,
+    confidence: video.confidence,
+    reasons: video.reasons
+  })
+
+  // Update model stats after rating
+  await store.dispatch('aiRecommendations/updateModelStats')
 
   if (ratingsCount.value >= 10) {
     showTrainingBanner.value = false
   }
 }
 
-function refreshRecommendations() {
-  isLoading.value = true
-  // TODO: Fetch new recommendations from AI engine
-  setTimeout(() => {
-    isLoading.value = false
-  }, 1500)
+async function refreshRecommendations() {
+  const candidateVideos = getCandidateVideos()
+  const subscriptions = getSubscriptions()
+
+  await store.dispatch('aiRecommendations/generateRecommendations', {
+    candidateVideos,
+    subscriptions,
+    options: {
+      limit: 50,
+      minConfidence: 0.3
+    }
+  })
 }
 
 function goToTrending() {
   router.push('/trending')
 }
 
-onMounted(() => {
-  // TODO: Load recommendations from AI engine
-  setTimeout(() => {
-    isLoading.value = false
-  }, 1000)
+onMounted(async () => {
+  // Wait for subscription cache to be ready
+  if (!store.getters.getSubscriptionCacheReady) {
+    await store.dispatch('grabAllSubscriptions')
+  }
+
+  // Generate initial recommendations with candidate videos
+  const candidateVideos = getCandidateVideos()
+  const subscriptions = getSubscriptions()
+
+  await store.dispatch('aiRecommendations/generateRecommendations', {
+    candidateVideos,
+    subscriptions,
+    options: {
+      limit: 50,
+      minConfidence: 0.3
+    }
+  })
+
+  // Update model stats
+  await store.dispatch('aiRecommendations/updateModelStats')
 
   if (ratingsCount.value >= 10) {
     showTrainingBanner.value = false

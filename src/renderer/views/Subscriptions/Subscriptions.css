@@ -11,27 +11,41 @@
 .tabs {
   inline-size: 100%;
   margin-block: -3px 10px;
-  color: var(--tertiary-text-color);
+  color: var(--glass-text-secondary);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  padding: 8px;
+  margin-bottom: 16px;
 }
 
 .selectedTab {
-  border-block-end: 3px solid var(--primary-color);
-  color: var(--primary-text-color);
-  font-weight: bold;
+  border-block-end: 3px solid var(--accent-primary);
+  color: var(--glass-text-primary);
+  font-weight: 600;
   box-sizing: border-box;
   margin-block-end: -3px;
+  background: var(--glass-bg-hover);
+  border-radius: 8px;
 }
 
 .tab {
   text-align: center;
-  padding: 15px;
-  font-size: 1.1em;
+  padding: 12px 20px;
+  font-size: 1em;
   cursor: pointer;
   align-self: flex-end;
+  transition: all 0.2s ease;
+  border-radius: 8px;
 }
 
 .tab:hover {
-  font-weight: bold;
+  font-weight: 600;
+  background: var(--glass-bg-hover);
+  color: var(--glass-text-primary);
 }
 
 .subscriptionIcon {

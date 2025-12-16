@@ -1,5 +1,6 @@
 import { defineComponent } from 'vue'
 import FtIconButton from '../FtIconButton/FtIconButton.vue'
+import AIRatingButtons from '../AIRatingButtons/AIRatingButtons.vue'
 import { mapActions } from 'vuex'
 import {
   copyToClipboard,
@@ -18,7 +19,8 @@ import thumbnailPlaceholder from '../../assets/img/thumbnail_placeholder.svg'
 export default defineComponent({
   name: 'FtListVideo',
   components: {
-    'ft-icon-button': FtIconButton
+    'ft-icon-button': FtIconButton,
+    'ai-rating-buttons': AIRatingButtons
   },
   props: {
     data: {

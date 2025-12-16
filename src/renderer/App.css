@@ -5,14 +5,51 @@
   src: url('assets/font/Roboto-Regular.ttf');
 }
 
+/* ========================================
+   GRADIENT BACKGROUND SYSTEM
+   User-customizable with 7 presets
+   ======================================== */
+
+:root {
+  /* Gradient Presets */
+  --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); /* Purple Dream (Default) */
+  --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #ffd140 100%); /* Sunset Glow */
+  --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #43e97b 100%); /* Ocean Breeze */
+  --gradient-4: linear-gradient(135deg, #fa709a 0%, #fee140 50%, #30cfd0 100%); /* Tropical Paradise */
+  --gradient-5: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #a8edea 100%); /* Pastel Sky */
+  --gradient-6: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #2c3e50 100%); /* Midnight Blue */
+  --gradient-7: linear-gradient(135deg, #000000 0%, #434343 50%, #000000 100%); /* Dark Matter */
+
+  /* Custom gradient (set by user) */
+  --gradient-custom: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+
+  /* Active gradient (defaults to gradient-1) */
+  --active-gradient: var(--gradient-1);
+
+  /* Animation settings */
+  --gradient-animation-speed: 15s;
+  --gradient-animation-enabled: 1; /* 1 = enabled, 0 = disabled */
+}
+
 /* Animated gradient background */
 body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  background: var(--active-gradient);
   background-size: 400% 400%;
-  animation: gradientShift 15s ease infinite;
   min-height: 100vh;
+}
+
+/* Apply animation only when enabled */
+body[data-gradient-animation="true"] {
+  animation: gradientShift var(--gradient-animation-speed) ease infinite;
+}
+
+/* Pause animation when user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none !important;
+  }
 }
 
 @keyframes gradientShift {
