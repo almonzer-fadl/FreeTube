@@ -287,6 +287,89 @@ class SearchHistory {
   }
 }
 
+class AITraining {
+  // Store user ratings (thumbs up/down)
+  static saveRating(videoId, liked, confidence, reasons) {
+    return db.aiTraining.updateAsync(
+      { _id: `rating_${videoId}` },
+      {
+        _id: `rating_${videoId}`,
+        videoId,
+        liked,
+        confidence,
+        reasons,
+        timestamp: Date.now(),
+        type: 'rating'
+      },
+      { upsert: true }
+    )
+  }
+
+  // Get all user ratings
+  static findAllRatings() {
+    return db.aiTraining.findAsync({ type: 'rating' }).sort({ timestamp: -1 })
+  }
+
+  // Count total ratings
+  static async countRatings() {
+    const ratings = await db.aiTraining.findAsync({ type: 'rating' })
+    return ratings.length
+  }
+
+  // Save model metadata
+  static saveModelMetadata(metadata) {
+    return db.aiTraining.updateAsync(
+      { _id: 'model_metadata' },
+      {
+        _id: 'model_metadata',
+        ...metadata,
+        lastTrained: Date.now(),
+        type: 'metadata'
+      },
+      { upsert: true }
+    )
+  }
+
+  // Get model metadata
+  static findModelMetadata() {
+    return db.aiTraining.findOneAsync({ _id: 'model_metadata' })
+  }
+
+  // Store video features for faster access
+  static saveVideoFeatures(videoId, features) {
+    return db.aiTraining.updateAsync(
+      { _id: `features_${videoId}` },
+      {
+        _id: `features_${videoId}`,
+        videoId,
+        features,
+        timestamp: Date.now(),
+        type: 'features'
+      },
+      { upsert: true }
+    )
+  }
+
+  // Get video features
+  static findVideoFeatures(videoId) {
+    return db.aiTraining.findOneAsync({ _id: `features_${videoId}` })
+  }
+
+  // Delete old data (cleanup)
+  static deleteOldRatings(daysOld) {
+    const cutoffTime = Date.now() - (daysOld * 24 * 60 * 60 * 1000)
+    return db.aiTraining.removeAsync(
+      { type: 'rating', timestamp: { $lt: cutoffTime } },
+      { multi: true }
+    )
+  }
+
+  // Delete all training data
+  static deleteAll() {
+    return db.aiTraining.removeAsync({}, { multi: true })
+  }
+}
+
 class SubscriptionCache {
   static find() {
     return db.subscriptionCache.findAsync({})
@@ -377,6 +460,7 @@ function loadDatastores() {
     db.playlists.loadDatabaseAsync(),
     db.searchHistory.loadDatabaseAsync(),
     db.subscriptionCache.loadDatabaseAsync(),
+    db.aiTraining.loadDatabaseAsync(),
   ])
 }
 
@@ -388,6 +472,7 @@ function compactAllDatastores() {
     db.playlists.compactDatafileAsync(),
     db.searchHistory.compactDatafileAsync(),
     db.subscriptionCache.compactDatafileAsync(),
+    db.aiTraining.compactDatafileAsync(),
   ])
 }
 
@@ -398,6 +483,7 @@ export {
   Playlists as playlists,
   SearchHistory as searchHistory,
   SubscriptionCache as subscriptionCache,
+  AITraining as aiTraining,
 
   loadDatastores,
   compactAllDatastores,

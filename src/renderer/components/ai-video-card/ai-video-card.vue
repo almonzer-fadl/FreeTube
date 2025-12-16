@@ -58,16 +58,16 @@
           <button
             class="thumb-button glass-button"
             :class="{ active: userRating === 'like' }"
-            @click="handleThumbsUp"
             title="I like this recommendation"
+            @click="handleThumbsUp"
           >
             <FontAwesomeIcon :icon="['fas', 'thumbs-up']" />
           </button>
           <button
             class="thumb-button glass-button"
             :class="{ active: userRating === 'dislike' }"
-            @click="handleThumbsDown"
             title="I don't like this recommendation"
+            @click="handleThumbsDown"
           >
             <FontAwesomeIcon :icon="['fas', 'thumbs-down']" />
           </button>
@@ -76,8 +76,8 @@
         <!-- Why Recommended Button -->
         <button
           class="why-button glass-button"
-          @click="toggleExplanation"
           title="Why was this recommended?"
+          @click="toggleExplanation"
         >
           <FontAwesomeIcon :icon="['fas', 'question-circle']" />
         </button>
@@ -94,8 +94,14 @@
             Why this video?
           </h4>
           <ul class="explanation-list">
-            <li v-for="reason in video.reasons" :key="reason">
-              <FontAwesomeIcon :icon="['fas', 'check']" class="check-icon" />
+            <li
+              v-for="reason in video.reasons"
+              :key="reason"
+            >
+              <FontAwesomeIcon
+                :icon="['fas', 'check']"
+                class="check-icon"
+              />
               {{ reason }}
             </li>
           </ul>
@@ -105,7 +111,7 @@
                 class="confidence-bar"
                 :style="{ width: `${video.confidence}%` }"
                 :class="confidenceClass"
-              ></div>
+              />
             </div>
             <span class="confidence-text">Match Confidence: {{ video.confidence }}%</span>
           </div>

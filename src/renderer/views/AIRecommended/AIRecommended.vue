@@ -4,7 +4,10 @@
     <div class="ai-header glass-card">
       <div class="header-content">
         <div class="header-title">
-          <FontAwesomeIcon :icon="['fas', 'brain']" class="brain-icon" />
+          <FontAwesomeIcon
+            :icon="['fas', 'brain']"
+            class="brain-icon"
+          />
           <h1>AI Recommended For You</h1>
         </div>
         <p class="header-subtitle">
@@ -44,22 +47,37 @@
         </button>
       </div>
 
-      <button class="refresh-button glass-button" @click="refreshRecommendations">
-        <FontAwesomeIcon :icon="['fas', 'sync-alt']" :class="{ spinning: isLoading }" />
+      <button
+        class="refresh-button glass-button"
+        @click="refreshRecommendations"
+      >
+        <FontAwesomeIcon
+          :icon="['fas', 'sync-alt']"
+          :class="{ spinning: isLoading }"
+        />
         Refresh
       </button>
     </div>
 
     <!-- Loading State -->
-    <div v-if="isLoading" class="loading-container">
+    <div
+      v-if="isLoading"
+      class="loading-container"
+    >
       <div class="loading-spinner glass-card">
-        <FontAwesomeIcon :icon="['fas', 'brain']" class="brain-icon-large spinning" />
+        <FontAwesomeIcon
+          :icon="['fas', 'brain']"
+          class="brain-icon-large spinning"
+        />
         <p>AI is analyzing your preferences...</p>
       </div>
     </div>
 
     <!-- Videos Grid -->
-    <div v-else-if="filteredVideos.length > 0" class="videos-grid">
+    <div
+      v-else-if="filteredVideos.length > 0"
+      class="videos-grid"
+    >
       <ai-video-card
         v-for="video in filteredVideos"
         :key="video.id"
@@ -69,24 +87,39 @@
     </div>
 
     <!-- Empty State -->
-    <div v-else class="empty-state glass-card">
-      <FontAwesomeIcon :icon="['fas', 'robot']" class="robot-icon" />
+    <div
+      v-else
+      class="empty-state glass-card"
+    >
+      <FontAwesomeIcon
+        :icon="['fas', 'robot']"
+        class="robot-icon"
+      />
       <h2>No Recommendations Yet</h2>
       <p>Start watching videos and rating them to train the AI!</p>
-      <button class="explore-button glass-button" @click="goToTrending">
+      <button
+        class="explore-button glass-button"
+        @click="goToTrending"
+      >
         <FontAwesomeIcon :icon="['fas', 'fire']" />
         Explore Trending
       </button>
     </div>
 
     <!-- Training Info Banner -->
-    <div v-if="showTrainingBanner" class="training-banner glass-card">
+    <div
+      v-if="showTrainingBanner"
+      class="training-banner glass-card"
+    >
       <FontAwesomeIcon :icon="['fas', 'info-circle']" />
       <p>
         The AI needs at least <strong>10 ratings</strong> to start making accurate predictions.
         Current: <strong>{{ ratingsCount }}/10</strong>
       </p>
-      <button class="close-banner" @click="showTrainingBanner = false">
+      <button
+        class="close-banner"
+        @click="showTrainingBanner = false"
+      >
         <FontAwesomeIcon :icon="['fas', 'times']" />
       </button>
     </div>
@@ -251,7 +284,7 @@ const filteredVideos = computed(() => {
 
 // Methods
 function handleVideoRating({ videoId, liked }) {
-  console.log(`Video ${videoId} rated:`, liked ? 'liked' : 'disliked')
+  // console.log(`Video ${videoId} rated:`, liked ? 'liked' : 'disliked')
   // TODO: Send to AI training system
   ratingsCount.value++
 
