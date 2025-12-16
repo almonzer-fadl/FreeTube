@@ -14,6 +14,7 @@ import Channel from '../views/Channel/Channel.vue'
 import Watch from '../views/Watch/Watch.vue'
 import Hashtag from '../views/Hashtag/Hashtag.vue'
 import Post from '../views/Post.vue'
+import AIRecommended from '../views/AIRecommended/AIRecommended.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -41,6 +42,14 @@ const router = createRouter({
         title: 'Channels'
       },
       component: SubscribedChannels
+    },
+    {
+      path: '/airecommended',
+      name: 'aiRecommended',
+      meta: {
+        title: 'AI Recommended'
+      },
+      component: AIRecommended
     },
     ...(process.env.SUPPORTS_LOCAL_API
       ? [{

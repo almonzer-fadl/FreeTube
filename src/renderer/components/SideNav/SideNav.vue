@@ -31,6 +31,28 @@
         </p>
       </router-link>
       <router-link
+        class="navOption mobileShow"
+        role="button"
+        to="/airecommended"
+        title="AI Recommended"
+      >
+        <div
+          class="thumbnailContainer"
+        >
+          <FontAwesomeIcon
+            :icon="['fas', 'brain']"
+            class="navIcon"
+            :class="applyNavIconExpand"
+          />
+        </div>
+        <p
+          v-if="!hideText"
+          class="navLabel"
+        >
+          AI Recommended
+        </p>
+      </router-link>
+      <router-link
         class="navOption mobileHidden"
         role="button"
         to="/subscribedchannels"

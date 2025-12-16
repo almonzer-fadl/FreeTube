@@ -272,3 +272,4 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped src="./Trending.css" />
+<style scoped src="./Trending-glassmorphism.css" />

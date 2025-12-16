@@ -7,11 +7,15 @@
   inset-inline-start: 0;
   inset-block-start: 60px;
   z-index: 3;
-  box-shadow: 1px -1px 1px -1px var(--primary-shadow-color);
-  background-color: var(--side-nav-color);
-  transition-property: inline-size;
-  transition-duration: 150ms;
-  transition-timing-function: ease-in-out;
+  /* Glassmorphism Effect */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition-property: inline-size, background, backdrop-filter;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   user-select: none;
 }
 
@@ -68,16 +72,21 @@
 
 .navOption:hover,
 .navChannel:hover {
-  background-color: var(--side-nav-hover-color);
-  color: var(--side-nav-hover-text-color);
-  transition: background 0.2s ease-in;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translateX(4px);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navOption:active,
 .navChannel:active {
-  background-color: var(--side-nav-active-color);
-  color: var(--side-nav-active-text-color);
-  transition: background 0.2s ease-in;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.95);
+  transform: translateX(2px);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navIcon {
